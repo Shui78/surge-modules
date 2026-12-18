@@ -6,15 +6,33 @@
 
 模块（Module）是 Surge 的扩展包，作为当前配置的「补丁」叠加生效——**无需修改你现有的配置文件**，随时启用或关闭。模块中的设置优先级高于主配置。
 
-本仓库的模块仅使用 Surge 内部策略（`DIRECT` / `REJECT` / `REJECT-TINYGIF`），不需要 MITM 证书，可放心使用。
+过滤类模块仅使用 Surge 内部策略（`DIRECT` / `REJECT` / `REJECT-TINYGIF`），不需要 MITM 证书；「今日汇率」为 cron 脚本模块，通过通知推送数据，同样无需 MITM。
 
 ## 模块列表
 
 | 模块 | 说明 | 安装链接 |
 |------|------|----------|
+| 今日汇率 | 每日定时推送人民币基准汇率通知 | [exchange-rate.sgmodule](modules/exchange-rate.sgmodule) |
 | 广告过滤 | 拦截常见广告与统计域名 | [adblock.sgmodule](modules/adblock.sgmodule) |
 | 隐私保护 | 阻止常见追踪与分析域名 | [privacy.sgmodule](modules/privacy.sgmodule) |
 | URL 重写示例 | 演示 URL Rewrite + MITM 的用法 | [url-rewrite-demo.sgmodule](modules/url-rewrite-demo.sgmodule) |
+
+### 今日汇率模块说明
+
+- **效果**：每天早上 8:00 推送一条通知，排版与示例一致——
+
+  ```
+  [今日汇率] 基准：🇨🇳 人民币
+  ⏰ 更新时间：2026-12-18
+  📈 汇率情况：
+  🇺🇸 1美元兑6.71人民币
+  🇭🇰 1人民币兑1.17港币
+  🇯🇵 1人民币兑24.08日元
+  ```
+
+- **数据源**：主用 [open.er-api.com](https://open.er-api.com/)（每日更新），失败时自动切换到 [frankfurter.dev](https://frankfurter.dev/)（欧洲央行数据）
+- **手动触发**：在 Surge 脚本页面长按该脚本即可立即推送一次，方便测试
+- **修改推送时间**：编辑模块中的 `cronexp`，例如 `"0 9 * * *"` 改为每天 9:00
 
 ## 安装方法
 
