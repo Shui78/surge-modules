@@ -1,0 +1,15 @@
+#!name=URL 重写示例
+#!desc=演示 URL Rewrite 与 MITM 的用法（示例规则默认禁用，请按需修改后再启用）。
+#!system=ios
+
+# 注意：URL Rewrite 需要配合 MITM 证书才能生效。
+# 以下为演示规则，请替换为你自己的域名与地址后再使用。
+
+[MITM]
+hostname = %APPEND% example.com
+
+[URL Rewrite]
+^https?://example\.com/old-path https://example.com/new-path 302
+
+[Header Rewrite]
+^https?://example\.com header-add X-Surge-Module 1

@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# macOS 元数据文件
+._*
+
+# 临时文件
+*.tmp
+*.swp
+*~
+
+# 系统文件
+Thumbs.db
