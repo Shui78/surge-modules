@@ -1,6 +1,8 @@
 #!name=今日汇率
-#!desc=每日定时推送人民币基准汇率通知（美元/港币/日元），数据来自 open.er-api.com，精确到小数点后两位。
+#!desc=每日定时推送人民币基准汇率通知（美元/港币/日元），推送时间可在启用模块时自定义（默认每天 9:00）。数据来自 open.er-api.com。
 #!system=ios
+#!arguments=HOUR:9,MINUTE:0
+#!arguments-desc=设置每日推送时间：HOUR 为小时（0-23），MINUTE 为分钟（0-59），默认每天 9:00。
 
 [Script]
-exchange_rate = type=cron,cronexp="0 9 * * *",wake-system=true,script-path=https://raw.githubusercontent.com/Shui78/surge-modules/main/modules/exchange-rate.js,script-update-interval=86400,timeout=15
+exchange_rate = type=cron,cronexp="{{{MINUTE}}} {{{HOUR}}} * * *",wake-system=true,script-path=https://raw.githubusercontent.com/Shui78/surge-modules/main/modules/exchange-rate.js,script-update-interval=86400,timeout=15
